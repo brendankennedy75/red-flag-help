@@ -160,6 +160,7 @@ summary::-webkit-details-marker {display:none}
 summary::after {content:'+';font-size:1.6rem}
 [open] summary::after {content:'−'}
 #preview {font-weight:700}
+select {text-overflow:ellipsis}
 #mine,#poll:not([hidden])+#create {margin-top:12px}
 #poll[hidden]+#create summary {font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
 #links a {text-decoration:none}
@@ -191,7 +192,7 @@ footer a {display:flex;align-items:center;font-weight:650;width:fit-content}
   <h1>Red flag<br>or reach?</h1><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KCjxnIHN0cm9rZT0iIzEwMTAxMCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNNDEgNTRMNzggMjI3IiBzdHJva2Utd2lkdGg9IjE0Ii8+PGNpcmNsZSBjeD0iMzkiIGN5PSI0NyIgcj0iMTEiIGZpbGw9IiNmZmQ3MzEiLz4KPHBhdGggZmlsbD0iI2ZmNTAyZiIgZD0iTTQzIDYyQzExMi0xMyAxNTkgOTIgMjIxIDM5QzE5NiAxMTEgMjUwIDk1IDIxOSAxNTdDMTg2IDIwMyAxMDcgMTEzIDY3IDE3OVoiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoOCAxMjYgMTAxKSIgZmlsbD0id2hpdGUiPgo8ZWxsaXBzZSBjeD0iMTEwIiBjeT0iOTMiIHJ4PSIyMCIgcnk9IjMwIi8+PGVsbGlwc2UgY3g9IjE0OSIgY3k9IjkzIiByeD0iMjAiIHJ5PSIzMCIvPgo8ZyBmaWxsPSIjMTExIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSIxMTgiIGN5PSI5NCIgcng9IjEwIiByeT0iMTciLz48ZWxsaXBzZSBjeD0iMTU3IiBjeT0iOTQiIHJ4PSIxMCIgcnk9IjE3Ii8+PC9nPgo8cGF0aCBkPSJNMTEyIDEzM1ExMjkgMTQ1IDE0NCAxMjkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz4KPHBhdGggZD0iTTE4MSAxODhRMTgzIDIwOSAyMDUgMjEyUTE4NCAyMTQgMTgxIDIzN1ExNzkgMjE2IDE1NiAyMTJRMTc3IDIxMCAxODEgMTg4WiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSIjZmZkNzMxIi8+CjwvZz48L3N2Zz4K">
 </div>
 <noscript>Turn on JavaScript to vote in this browser.</noscript>
-<section id="loading" class="card" role="status">Opening poll…</section>
+<section id="loading" class="card" role="status" hidden>Opening poll…</section>
 <section id="problem" class="card" hidden>
   <p role="alert" id="reason"></p><button id="retry">Try again</button>
 </section>
@@ -199,7 +200,7 @@ footer a {display:flex;align-items:center;font-weight:650;width:fit-content}
   <section class="card question">
     <div class="row label"><span id="topic"></span>Fictional scenario</div>
     <h2 id="prompt" tabindex="-1"></h2>
-    <div id="instruction">Tap to vote anonymously.</div>
+    <div id="instruction" aria-live="polite">Tap to vote anonymously.</div>
     <div id="choices" role="group" aria-labelledby="instruction"><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l4 19M5 5C10-1 15 9 21 3Q19 7 22 13C17 18 12 9 7 15Z"/></svg>Red flag</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h13v10H8l-5 4zM19 8h2v13l-5-4h-5"/></svg>Depends</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15V6a1.6 1.6 0 0 1 3.2 0v5-7a1.7 1.7 0 0 1 3.4 0v7-6a1.7 1.7 0 0 1 3.4 0v7-4a1.7 1.7 0 0 1 3.4 0v7a7 7 0 0 1-12 5l-5-6a1.6 1.6 0 0 1 2.4-2z"/></svg>Reach</button></div>
     <button class="text" id="withdraw" hidden>Withdraw my vote</button>
     <p role="alert" id="voteError"></p>
@@ -440,7 +441,13 @@ async function update(action,vote){
   const input={action,room}
   if(action!=='read'){
     try {
-      const token=ballot(room)?.token??crypto.randomUUID()
+      const previous=ballot(room)
+      if(action==='withdraw'&&!previous){
+        showChoice()
+        byId('voteError').textContent='This browser no longer has the code to withdraw your vote.'
+        return
+      }
+      const token=previous?.token??crypto.randomUUID()
       if(action==='vote')input.vote=vote
       input.token=token
       // Save first so even a lost response leaves the same token for retry or withdrawal.
@@ -515,7 +522,7 @@ byId('make').onclick=async()=>{
 
 window.addEventListener('hashchange',load)
 window.addEventListener('storage',event=>{
-  if(current&&event.key===voteKey(current.room))showChoice()
+  if(current&&(!event.key||event.key===voteKey(current.room)))showChoice()
 })
 clearExpiredVotes()
 savedRooms()
