@@ -5,10 +5,10 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Red flag or reach? · Red Flag</title>
-<meta name="description" content="Vote on a fictional dilemma and see where the group lands. No app or sign-in needed.">
+<meta name="description" content="Join a private Red Flag poll with your invite code. No app or sign-in needed.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Red flag or reach? 🚩">
-<meta property="og:description" content="Cast your vote. Three votes reveal the group’s verdict. No app or sign-in needed.">
+<meta property="og:description" content="Open this private poll with your invite code. No app or sign-in needed.">
 <meta property="og:image" content="https://brendankennedy75.github.io/red-flag-help/vote/flag.png">
 <meta property="og:image:alt" content="Red Flag’s smiling flag mascot">
 <meta name="twitter:card" content="summary">
@@ -128,18 +128,24 @@ header .label,#topic {border:1px solid #000;background:white;border-radius:32px;
 h1 {font:clamp(2rem,10.4vw,3.5rem)/1.16 Bowlby,system-ui;letter-spacing:-.02em;overflow-wrap:normal}
 .art img {width:32%;transform:rotate(8deg)}
 .card,details {padding:20px;border-radius:20px;background:white;border:1px solid #000}
-.card,.stack,#poll,#results {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.card,.stack,#poll,#results,#sharing {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .stack {margin-top:12px}
 .question {gap:16px}
 #topic {background:var(--yellow);transform:rotate(-4deg)}
 h2 {font-weight:800;letter-spacing:-.03em;font-size:1.4rem;line-height:1.28;text-wrap:pretty}
 #prompt {font-size:clamp(1.375rem,6vw,1.75rem);outline:0}
+.lock {width:36px;height:36px;transform:rotate(8deg)}
+#join label {font-weight:700}
+#code,#inviteCode {font:700 clamp(1.25rem,6vw,1.65rem)/1.35 ui-monospace,monospace;letter-spacing:.1em;text-align:center}
+#code {width:100%;padding:12px 8px;border:1px solid black;border-radius:16px;background:var(--sky);text-transform:uppercase}
+#invite {background:var(--yellow)}
+#inviteCode {background:white;border-radius:12px;border:1px solid #000;padding:12px 4px;-webkit-user-select:all;user-select:all}
 button,summary,a,textarea,select {font:inherit;min-height:44px;cursor:pointer;color:inherit}
 button,select,textarea,#links a {width:100%;border:1px solid #000;background:white;padding:12px 16px;border-radius:20px}
 button,summary {font-weight:650;line-height:1.3}
 button {border-radius:60px;justify-content:center;gap:8px;min-height:54px}
 button:disabled {cursor:wait}
-button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible {outline:3px solid var(--violet);outline-offset:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid var(--violet);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
   button {transition:transform 140ms ease-out}
   button:active {transform:scale(.97);transition-duration:100ms}
@@ -187,7 +193,7 @@ footer a {display:flex;align-items:center;font-weight:650;width:fit-content}
 <body><main>
 <header>
   <div class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l4 19M5 5C10-1 15 9 21 3Q19 7 22 13C17 18 12 9 7 15Z"/></svg>Red Flag</div>
-  <span class="label">Group poll</span>
+  <span class="label">Private poll</span>
 </header>
 <div class="art">
   <svg class="ribbon" aria-hidden="true" viewBox="0 0 390 150">
@@ -198,15 +204,32 @@ footer a {display:flex;align-items:center;font-weight:650;width:fit-content}
   <h1>Red flag<br>or reach?</h1><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjEwMjQiIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KCjxnIHN0cm9rZT0iIzEwMTAxMCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8cGF0aCBkPSJNNDEgNTRMNzggMjI3IiBzdHJva2Utd2lkdGg9IjE0Ii8+PGNpcmNsZSBjeD0iMzkiIGN5PSI0NyIgcj0iMTEiIGZpbGw9IiNmZmQ3MzEiLz4KPHBhdGggZmlsbD0iI2ZmNTAyZiIgZD0iTTQzIDYyQzExMi0xMyAxNTkgOTIgMjIxIDM5QzE5NiAxMTEgMjUwIDk1IDIxOSAxNTdDMTg2IDIwMyAxMDcgMTEzIDY3IDE3OVoiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoOCAxMjYgMTAxKSIgZmlsbD0id2hpdGUiPgo8ZWxsaXBzZSBjeD0iMTEwIiBjeT0iOTMiIHJ4PSIyMCIgcnk9IjMwIi8+PGVsbGlwc2UgY3g9IjE0OSIgY3k9IjkzIiByeD0iMjAiIHJ5PSIzMCIvPgo8ZyBmaWxsPSIjMTExIiBzdHJva2U9Im5vbmUiPjxlbGxpcHNlIGN4PSIxMTgiIGN5PSI5NCIgcng9IjEwIiByeT0iMTciLz48ZWxsaXBzZSBjeD0iMTU3IiBjeT0iOTQiIHJ4PSIxMCIgcnk9IjE3Ii8+PC9nPgo8cGF0aCBkPSJNMTEyIDEzM1ExMjkgMTQ1IDE0NCAxMjkiIGZpbGw9Im5vbmUiIHN0cm9rZS13aWR0aD0iNSIvPjwvZz4KPHBhdGggZD0iTTE4MSAxODhRMTgzIDIwOSAyMDUgMjEyUTE4NCAyMTQgMTgxIDIzN1ExNzkgMjE2IDE1NiAyMTJRMTc3IDIxMCAxODEgMTg4WiIgc3Ryb2tlLXdpZHRoPSI0IiBmaWxsPSIjZmZkNzMxIi8+CjwvZz48L3N2Zz4K">
 </div>
 <noscript>Turn on JavaScript to vote in this browser.</noscript>
-<section id="loading" class="card" role="status" hidden>Opening poll…</section>
-<section id="problem" class="card" hidden>
-  <p role="alert" id="reason"></p><button id="retry">Try again</button>
-</section>
+<p class="card" id="problem" role="alert" hidden>Check your poll link and try again.</p>
+<form id="join" class="card" autocomplete="off" hidden>
+  <div class="row">
+    <h2>Join the poll</h2>
+    <svg class="lock" aria-hidden="true" viewBox="0 0 32 32"><path d="M9 15V9a7 7 0 0 1 14 0v6" stroke-width="3"/>
+      <rect x="4" y="12" width="24" height="18" rx="5" fill="#ffd731"/><path d="M12 19v1m8-1v1m-7 4q3 3 6 0"/></svg>
+  </div>
+  <p>Ask the person who sent the link for the separate 10-character code.</p>
+  <label for="code">Invite code</label>
+  <input id="code" type="text" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false"
+    autocapitalize="characters" enterkeyhint="go" aria-describedby="joinError" required>
+  <p role="alert" id="joinError"></p>
+  <button id="unlock" class="primary">Join poll</button>
+  <p>Joining won’t cast a vote. You choose whether to answer.</p>
+</form>
 <div id="poll" hidden>
+  <section id="invite" class="card" hidden>
+    <h2>Your poll is ready</h2>
+    <div class="label">Invite code</div>
+    <strong id="inviteCode"></strong>
+    <p>Save this code now. Send it separately from the link. You’ll need it to reopen the poll.</p>
+  </section>
   <section class="card question">
     <div class="row label"><span id="topic"></span>Fictional scenario</div>
     <h2 id="prompt" tabindex="-1"></h2>
-    <div id="instruction" aria-live="polite">Tap to vote anonymously.</div>
+    <div id="instruction" aria-live="polite"></div>
     <div id="choices" role="group" aria-labelledby="instruction"><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3l4 19M5 5C10-1 15 9 21 3Q19 7 22 13C17 18 12 9 7 15Z"/></svg>Red flag</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h13v10H8l-5 4zM19 8h2v13l-5-4h-5"/></svg>Depends</button><button aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 15V6a1.6 1.6 0 0 1 3.2 0v5-7a1.7 1.7 0 0 1 3.4 0v7-6a1.7 1.7 0 0 1 3.4 0v7-4a1.7 1.7 0 0 1 3.4 0v7a7 7 0 0 1-12 5l-5-6a1.6 1.6 0 0 1 2.4-2z"/></svg>Reach</button></div>
     <button class="text" id="withdraw" hidden>Withdraw my vote</button>
     <p role="alert" id="voteError"></p>
@@ -218,14 +241,16 @@ footer a {display:flex;align-items:center;font-weight:650;width:fit-content}
       </button>
     </div>
     <div id="results" aria-live="polite"></div>
+    <p class="label" id="expiry"></p>
+  </section>
+  <div id="sharing">
     <button class="primary" id="share">
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 14V2m-5 5 5-5 5 5M6 10H3v11h18V10h-3"/></svg>
       <span id="shareText"></span>
     </button>
     <p id="notice" role="status"></p>
     <textarea aria-label="Poll message" readonly hidden rows="6" id="copy"></textarea>
-    <p class="label" id="expiry"></p>
-  </section>
+  </div>
 </div>
 <details id="create" hidden>
   <summary id="createTitle">Start your own</summary>
@@ -233,13 +258,13 @@ footer a {display:flex;align-items:center;font-weight:650;width:fit-content}
     <label for="scenario">Choose a fictional question</label>
     <select id="scenario"></select>
     <p id="preview"></p>
-    <p>Anyone with your link can vote for 7 days. Results appear after 3 votes.</p>
+    <p>Only people with the link and invite code can join. The poll lasts 7 days. Results appear after 3 votes.</p>
     <button id="make">Create poll link</button>
     <p role="alert" id="createError"></p>
   </div>
 </details>
 <details id="mine" hidden><summary>My group polls</summary><nav class="stack" id="links"></nav></details>
-<footer>Vote without an account. This browser saves a random code for each poll so you can change or withdraw your vote here.
+<footer>Leaving or refreshing this page clears the invite code. This browser saves a random vote ID so you can change or withdraw your answer here.
 <a href="../privacy/">Privacy</a></footer>
 </main>
 <script>
@@ -250,11 +275,17 @@ const client=(function groupPollClient(rounds                              , cho
   const uuid=(id        )             =>typeof id==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)
   const round=(id       )=>rounds.find(item=>item.id===id)
   const link=(room       )=>'https://brendankennedy75.github.io/red-flag-help/vote/#'+room
-  const valid=(item         )=>uuid(item?.room)&&round(item.scenario)&&typeof item.expiresAt==='string'&&Date.parse(item.expiresAt)>Date.now()
+  const valid=(item         )=>uuid(item?.room)&&typeof item.expiresAt==='string'&&Date.parse(item.expiresAt)>Date.now()
+  const validCode=(code        )               =>typeof code==='string'&&/^[A-Z2-9]{10}$/.test(code)
+  function inviteCode(value       ) {
+    const code=typeof value==='string'?value.replace(/\s/g,'').toUpperCase():''
+    if(!validCode(code))throw Error('Enter the 10-character invite code. Use letters and digits 2–9.')
+    return code
+  }
   function saved(raw            )           {
     try {
       const list=JSON.parse(raw??'[]')
-      return Array.isArray(list)?list.filter(valid).map(({room,scenario,expiresAt})=>({room,scenario,expiresAt})):[]
+      return Array.isArray(list)?list.filter(valid).map(({room,expiresAt})=>({room,expiresAt})):[]
     } catch {return []}
   }
 
@@ -267,18 +298,24 @@ const client=(function groupPollClient(rounds                              , cho
     const invalid=Error('Check your poll link and try again.')
     let payload
     if(action==='create'){
-      const {scenario,parent}=body
-      if(!round(scenario)||(parent!==undefined&&!uuid(parent)))throw invalid
-      payload={action,scenario,parent}
+      const {scenario,parent,parentCode}=body
+      if(body.private!==true||!round(scenario))throw invalid
+      payload={action,scenario,private:true}
+      if(parent!==undefined||parentCode!==undefined){
+        if(!uuid(parent)||!parentCode)throw invalid
+        payload.parent=parent
+        payload.parentCode=inviteCode(parentCode)
+      }
     }else{
       const {room}=body
       if(!uuid(room))throw invalid
-      if(action==='read')payload={action,room}
+      const code=inviteCode(body.code)
+      if(action==='read')payload={action,room,code}
       else {
         const {token}=body
         if(!uuid(token))throw invalid
-        if(action==='withdraw')payload={action,room,token}
-        else if(action==='vote'&&choices.includes(body.vote))payload={action,room,token,vote:body.vote}
+        if(action==='withdraw')payload={action,room,code,token}
+        else if(action==='vote'&&choices.includes(body.vote))payload={action,room,code,token,vote:body.vote}
         else throw invalid
       }
     }
@@ -291,11 +328,13 @@ const client=(function groupPollClient(rounds                              , cho
         credentials:'omit',redirect:'error',signal:controller.signal,
       }).catch(()=>{throw failure})
       if(response.status===429)throw Error('Too many requests. Wait a minute and try again.')
-      if(response.status===404||response.status===410)
-        throw Error('This poll is missing or has ended. Ask for a new link.')
+      if([400,404,410].includes(response.status))
+        throw Object.assign(Error('Check the link and invite code, or ask for a new invite.'),{name:'InviteError'})
       if(!response.ok)throw failure
       const poll           =await response.json().catch(()=>{throw failure})
-      if(!valid(poll) || (action==='create' ? poll.scenario!==body.scenario||poll.total!==0||poll.room===body.parent : poll.room!==body.room))
+      if(!valid(poll)||!round(poll.scenario))throw failure
+      if(action==='create' ? poll.scenario!==body.scenario||poll.total!==0||poll.room===body.parent||!validCode(poll.code)
+        : poll.room!==body.room||poll.code!==undefined)
         throw failure
       const {room,scenario,expiresAt,total,counts}=poll
       if(!Number.isSafeInteger(total)||total<0)throw failure
@@ -303,12 +342,12 @@ const client=(function groupPollClient(rounds                              , cho
         if(counts!==null)throw failure
       }else if(!counts||!choices.every(v=>Number.isSafeInteger(counts[v])&&counts[v]>=0)
         ||choices.reduce((sum,v)=>sum+counts[v],0)!==total)throw failure
-      return {room,scenario,expiresAt,total,counts}
+      const result={room,scenario,expiresAt,total,counts}
+      return action==='create'?{...result,code:poll.code}:result
     } finally {clearTimeout(timer)}
   }
-  function message({room,scenario,counts}           ) {
-    const last=counts?choices.map(v=>v+' '+counts[v]).join(' · '):'Vote in your browser. No app needed.'
-    return 'Red flag or reach?\n'+round(scenario) .prompt+'\n'+last+'\n'+link(room)
+  function message({room}         ) {
+    return 'Join a private Red Flag poll. You’ll need the separate invite code.\n'+link(room)
   }
   async function shareWeb(text       ) {
     if(navigator.share){
@@ -327,20 +366,24 @@ const votePrefix='redflag.groupVote.v1.'
 const voteKey=room=>votePrefix+room
 const hash=()=>location.hash.slice(1).toLowerCase()
 const picker=byId('scenario')
+const codeInput=byId('code')
 let current
+let code=''
+let visit=0
 
 function savedRooms(newPoll){
   try {
     const raw=localStorage.getItem(savedKey)
     const list=client.saved(raw)
     if(newPoll){
-      const {room,scenario,expiresAt}=newPoll
-      list.unshift({room,scenario,expiresAt})
+      const {room,expiresAt}=newPoll
+      list.unshift({room,expiresAt})
     }
     byId('links').replaceChildren(...list.map(item=>{
       const link=document.createElement('a')
       link.href='#'+item.room
-      link.textContent='#'+item.room.slice(-4)+' · '+rounds.find(s=>s.id===item.scenario).prompt
+      link.textContent='Private poll #'+item.room.slice(-6)+' · Ends '+new Date(item.expiresAt).toLocaleDateString()
+      link.onclick=()=>{if(item.room===hash())load()}
       return link
     }))
     byId('mine').hidden=!list.length
@@ -371,7 +414,7 @@ function showChoice(){
   const vote=choices.find(v=>v===saved?.vote)
   buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(choices[i]===vote)))
   byId('instruction').textContent=vote?'Your vote · '+vote+'. Tap another answer to switch.':
-    saved?.pending?'Vote unconfirmed. Try again or withdraw.':'Tap to vote anonymously.'
+    saved?.pending?'Vote unconfirmed. Try again or withdraw.':'Your answer stays private until you tap a choice to vote.'
   byId('withdraw').hidden=!vote&&!saved?.pending
 }
 
@@ -395,62 +438,94 @@ function showPoll(poll){
     row.querySelector('.track div').style.width=100*count/total+'%'
     results.append(row)
   }
-  byId('shareText').textContent=counts?'Share results':'Share poll link'
+  byId('shareText').textContent=counts?'Share results link':'Share poll link'
   byId('share').hidden=false
   byId('copy').hidden=true
   byId('notice').textContent=''
   byId('voteError').textContent=''
   byId('poll').hidden=false
-  byId('loading').hidden=true
   showChoice()
 }
 
 function busy(value){
-  for(const button of document.querySelectorAll('#poll button,#make,select'))button.disabled=value
+  for(const control of document.querySelectorAll('button,select,input'))control.disabled=value
 }
 
-function enter(poll){
-  if(poll)showPoll(poll)
-  else byId('loading').hidden=true
+function enter(poll,invite=''){
+  code=poll?.code??invite
+  codeInput.value=''
+  byId('join').hidden=true
+  if(poll){
+    byId('invite').hidden=!poll.code
+    byId('inviteCode').textContent=poll.code??''
+    byId(poll.code?'invite':'poll').append(byId('sharing'))
+    showPoll(poll)
+  }
   busy(false)
   byId('mine').open=false
   byId('create').hidden=false
   byId('create').open=!poll
   byId('createTitle').textContent=poll?'Start your own':'Create a poll'
+  byId('make').textContent='Create poll link'
   byId('make').classList.toggle('primary',!poll)
   byId('createError').textContent=''
+  if(!picker.options.length)for(const {id,tag,prompt} of rounds)picker.add(new Option(tag+' · '+prompt,id))
   picker.selectedIndex=poll?(rounds.findIndex(s=>s.id===poll.scenario)+1)%rounds.length:0
   picker.onchange()
   window.scrollTo(0,0)
 }
 
-async function load(){
+function load(message=''){
   const room=hash()
+  visit++
   current=undefined
-  byId('poll').hidden=byId('problem').hidden=byId('create').hidden=true
+  code=codeInput.value=byId('copy').value=''
+  byId('poll').hidden=byId('invite').hidden=byId('create').hidden=true
+  byId('mine').open=false
+  byId('withdraw').hidden=true
+  for(const button of buttons)button.setAttribute('aria-pressed','false')
+  for(const id of ['prompt','topic','results','total','instruction','expiry','inviteCode','preview','scenario','notice','voteError','shareText'])
+    byId(id).replaceChildren()
+  byId('join').hidden=!client.uuid(room)
+  byId('problem').hidden=!room||client.uuid(room)
+  byId('joinError').textContent=message
+  byId('unlock').textContent='Join poll'
+  byId('make').textContent='Create poll link'
+  busy(false)
   if(!room)return enter()
-  byId('loading').hidden=false
-  byId('retry').hidden=!client.uuid(room)
+  window.scrollTo(0,0)
+}
+
+byId('join').onsubmit=async event=>{
+  event.preventDefault()
+  const room=hash(), attempt=visit
+  const invite=codeInput.value
+  busy(true)
+  byId('joinError').textContent=''
+  byId('unlock').textContent='Checking…'
   try {
-    const poll=await client.request({action:'read',room})
-    if(room===hash())enter(poll)
+    const poll=await client.request({action:'read',room,code:invite})
+    if(attempt!==visit||room!==hash())return
+    enter(poll,invite)
+    byId('prompt').focus({preventScroll:true})
   }catch(error){
-    if(room!==hash())return
-    byId('loading').hidden=true
-    byId('reason').textContent=error.message
-    byId('problem').hidden=false
+    if(attempt!==visit)return
+    byId('joinError').textContent=error.message
+    byId('unlock').textContent='Join poll'
+    busy(false)
+    codeInput.select()
   }
 }
 
 async function update(action,vote){
-  const {room,expiresAt}=current
-  const input={action,room}
+  const {room,expiresAt}=current, attempt=visit
+  const input={action,room,code}
   if(action!=='read'){
     try {
       const previous=ballot(room)
       if(action==='withdraw'&&!previous){
         showChoice()
-        byId('voteError').textContent='This browser no longer has the code to withdraw your vote.'
+        byId('voteError').textContent='This browser no longer has the vote ID needed to withdraw your answer.'
         return
       }
       const token=previous?.token??crypto.randomUUID()
@@ -469,11 +544,12 @@ async function update(action,vote){
   try {
     const result=await client.request(input)
     if(input.token)localStorage.setItem(voteKey(room),JSON.stringify({token:input.token,vote,expiresAt}))
-    if(room!==hash())return
+    if(attempt!==visit||room!==hash())return
     showPoll(result)
     byId('notice').textContent=action==='read'?'Results refreshed.':action==='withdraw'?'Vote withdrawn.':'Vote saved.'
   } catch(error){
-    if(room!==hash())return
+    if(attempt!==visit||room!==hash())return
+    if(error.name==='InviteError')return load(error.message)
     showChoice()
     byId('total').textContent='Results'
     byId('results').replaceChildren()
@@ -481,20 +557,21 @@ async function update(action,vote){
     byId('notice').textContent=''
     byId('voteError').textContent=error.message
   } finally {
-    if(room===hash())busy(false)
+    if(attempt===visit)busy(false)
   }
 }
 
 buttons.forEach((button,i)=>button.onclick=()=>update('vote',choices[i]))
 byId('withdraw').onclick=()=>update('withdraw')
 byId('refresh').onclick=()=>update('read')
-byId('retry').onclick=load
 byId('share').onclick=async()=>{
-  const text=client.message(current)
+  const text=client.message(current), attempt=visit
   byId('copy').hidden=true
   try {
-    byId('notice').textContent=await client.shareWeb(text)
+    const status=await client.shareWeb(text)
+    if(attempt===visit)byId('notice').textContent=status
   } catch {
+    if(attempt!==visit)return
     const copy=byId('copy')
     copy.hidden=false
     copy.value=text
@@ -503,30 +580,35 @@ byId('share').onclick=async()=>{
   }
 }
 
-for(const {id,tag,prompt} of rounds)picker.add(new Option(tag+' · '+prompt,id))
 picker.onchange=()=>{byId('preview').textContent=rounds[picker.selectedIndex].prompt}
 byId('make').onclick=async()=>{
-  const parent=current?.room
+  const parent=current?.room, attempt=visit
+  if(hash()!==(parent??''))return
   busy(true)
   byId('createError').textContent=''
   byId('make').textContent='Creating…'
   try {
-    const result=await client.request({action:'create',scenario:picker.value,parent})
-    if(hash()!==(parent??''))return
+    const result=await client.request({action:'create',scenario:picker.value,private:true,parent,parentCode:code||undefined})
+    if(attempt!==visit||hash()!==(parent??''))return
     history.pushState(null,'','#'+result.room)
+    visit++
     enter(result)
-    byId('prompt').focus({preventScroll:true})
-    byId('notice').textContent='Your poll is ready. Share the link with your group.'
+    byId('share').focus({preventScroll:true})
     savedRooms(result)
   } catch(error){
+    if(attempt!==visit)return
+    if(parent&&error.name==='InviteError')return load(error.message)
     byId('createError').textContent=error.message
   } finally {
-    byId('make').textContent='Create poll link'
-    busy(false)
+    if(attempt===visit){
+      byId('make').textContent='Create poll link'
+      busy(false)
+    }
   }
 }
 
-window.addEventListener('hashchange',load)
+window.addEventListener('hashchange',()=>load())
+window.addEventListener('pagehide',()=>{if(hash())load()})
 window.addEventListener('storage',event=>{
   if(current&&(!event.key||event.key===voteKey(current.room)))showChoice()
 })
